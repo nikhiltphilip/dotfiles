@@ -30,8 +30,8 @@
     "bluetooth",
     "battery",
     "backlight",
-    "pulseaudio#sink",
-    "pulseaudio#source",
+    "wireplumber#sink",
+    "wireplumber#source",
     "privacy",
     "custom/power"
   ],
@@ -78,11 +78,11 @@
     "format-wifi": "  {essid}",
     "format-ethernet": " {ipaddr}/{cidr}",
     "format-disconnected": "",
-    "tooltip-format": "{ifname} via {gwaddr}\n {bandwidthDownBits}\n {bandwidthUpBits}",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%) {ifname} {icon}\n {bandwidthDownBits}\n {bandwidthUpBits}\n{ipaddr} via {gwaddr}",
-    "tooltip-format-ethernet": "{ipaddr}/{cidr} {ifname}\n {bandwidthDownBits}\n {bandwidthUpBits}",
+    "tooltip-format": "{ifname} via {gwaddr}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%) {ifname}\n{ipaddr} via {gwaddr}",
+    "tooltip-format-ethernet": "{ipaddr}/{cidr} {ifname}",
     "tooltip-format-disconnected": "Disconnected",
-    "max-length": 10
+    "max-length": 25
   },
   "bluetooth": {
     "format": "",
@@ -93,7 +93,7 @@
     "tooltip-format-connected": "{num_connections} connected\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
     "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_battery_percentage}%",
-    "max-length": 10
+    "max-length": 20
   },
   "tray": {
     "icon-size": 18
@@ -163,14 +163,14 @@
     "tooltip-format": "Memory: {used}G / {total}G ({percentage}%)\nAvailable: {avail}G\nSwap: {swapUsed}G / {swapTotal}G ({swapPercentage}%)"
   },
   "temperature": {
-    "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-    "critical-threshold": 80,
     "format": "{icon} {temperatureC}°C",
     "format-icons": [
       "",
       "",
       ""
     ],
+    // "hwmon-path": "/sys/devices/platform/coretemp.0/hwmon/hwmon6/temp1_input",
+    // "critical-threshold": 80,
     "tooltip": false
   },
   "custom/power": {
@@ -202,7 +202,7 @@
       }
     ]
   },
-  "pulseaudio#sink": {
+  "wireplumber#sink": {
     "format": "{icon} {volume}%",
     "format-muted": " ",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
@@ -223,10 +223,10 @@
       ]
     }
   },
-  "pulseaudio#source": {
-    "format": "{format_source}",
-    "format-source": " {volume}%",
-    "format-source-muted": " ",
+  "wireplumber#source": {
+    "node-type": "Audio/Source",
+    "format": " {volume}%",
+    "format-muted": " ",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
     "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 1%+",
     "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 1%-",
@@ -255,6 +255,8 @@
   },
   "custom/distro": {
     "format": "",
-    "tooltip": false
+    "tooltip": true,
+    "tooltip-format": "Open window switcher",
+    "on-click": "rofi -show window"
   }
 }
