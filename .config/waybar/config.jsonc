@@ -28,10 +28,10 @@
     "temperature",
     "network",
     "bluetooth",
-    "battery",
-    "backlight",
     "wireplumber#sink",
     "wireplumber#source",
+    "backlight",
+    "battery",
     "privacy",
     "custom/power"
   ],
@@ -74,10 +74,10 @@
     }
   },
   "network": {
-    "format": "󰛳 {ifname}",
-    "format-wifi": "  {essid}",
-    "format-ethernet": " {ipaddr}/{cidr}",
-    "format-disconnected": "",
+    "format": "󰛳 ",
+    "format-wifi": " ",
+    "format-ethernet": " ",
+    "format-disconnected": "󰲛 ",
     "tooltip-format": "{ifname} via {gwaddr}",
     "tooltip-format-wifi": "{essid} ({signalStrength}%) {ifname}\n{ipaddr} via {gwaddr}",
     "tooltip-format-ethernet": "{ipaddr}/{cidr} {ifname}",
@@ -85,14 +85,14 @@
     "max-length": 25
   },
   "bluetooth": {
-    "format": "",
-    "format-disabled": "",
-    "format-connected": " {device_alias}",
-    "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+    "format": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂯",
     "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
     "tooltip-format-connected": "{num_connections} connected\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
     "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_battery_percentage}%",
+    "on-click": "foot -a bluetui -T bluetui bluetui",
     "max-length": 20
   },
   "tray": {
@@ -151,7 +151,8 @@
     ],
     "reverse-scrolling": true,
     "on-scroll-up": "brightnessctl s 1%+",
-    "on-scroll-down": "brightnessctl s 1%- --min-value=4800"
+    "on-scroll-down": "brightnessctl s 1%- --min-value=4800",
+    "tooltip": false
   },
   "cpu": {
     "interval": 10,
