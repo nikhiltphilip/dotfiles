@@ -10,7 +10,6 @@ set ignorecase true
 map ` !true
 
 set previewer ~/.config/lf/preview
-set cleaner ~/.config/lf/clean
 
 cmd open &{{
     case $(file --mime-type -Lb $f) in
@@ -23,15 +22,12 @@ map o &mimeopen $f
 map O $mimeopen --ask $f
 
 cmd extractToDir ${{
-    read -p "Create new directory? [y/N] " create_directory
-    read -p "Name: " directory
-    if [[ "$create_directory" = "y" ]] then
-      mkdir "$directory"
-    fi
+    read -p "Directory: " directory
+    mkdir -p "$directory"
     set -f
     case $f in
         *.rar|*.7z|*.zip)
-					7zz x "$f" -o$directory
+					7zz x "$f" -o"$directory"
 					;;
 				*.tar|*.tar.bz|*.tar.bz2|*.tbz|*.tbz2|*.tar.gz|*.tgz|*.tar.xz|*.txz)
 					tar -xf "$f" -C "$directory"
@@ -79,6 +75,17 @@ cmd archiveTo7zip ${{
         7zz a ${name}.7z -t7z $fx
         fi
 }}
+
+cmd zi ${{
+    result="$(zoxide query -i | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    lf -remote "send $id cd \"$result\""
+}}
+
+cmd on-cd &{{
+    zoxide add "$PWD"
+}}
+
+map Z zi
 
 map gd cd ~/.config
 
