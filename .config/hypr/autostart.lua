@@ -1,0 +1,7 @@
+local var = require("variables")
+hl.on("hyprland.start", function()
+	hl.exec_cmd(var.terminal)
+	hl.exec_cmd(var.apps.bar)
+	hl.exec_cmd(var.wallpaper_cmd)
+	hl.exec_cmd(var.apps.music_daemon)
+end)
