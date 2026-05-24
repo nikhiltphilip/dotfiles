@@ -16,7 +16,7 @@ readonly HARDWARE=(
 )
 
 readonly HYPRLAND_ENV=(
-  "hyprland" "hyprlock" "hyprshot" "waybar" "rofi"
+  "hyprland" "hyprlock" "waybar" "rofi"
   "dunst" "swaybg" "grim" "slurp" "wl-clipboard"
   "nwg-look" "xdg-desktop-portal-hyprland"
   "xdg-desktop-portal-wlr" "libayatana-appindicator"
@@ -39,7 +39,7 @@ readonly APPEARANCE=(
   "noto-fonts" "noto-fonts-cjk" "noto-fonts-emoji"
   "noto-fonts-extra" "papirus-icon-theme"
   "orchis-theme" "ttf-jetbrains-mono-nerd"
-  "ttf-iosevka-nerd"
+  "ttf-iosevkaterm-nerd"
 )
 
 install_packages() {
