@@ -6,6 +6,7 @@ export XDG_DATA_HOME=${XDG_DATA_HOME:="$HOME/.local/share"}
 
 export EDITOR=nvim
 export VISUAL=nvim
+export PAGER=less
 export WM=Hyprland
 
 # Start WM automatically on tty1
@@ -13,11 +14,11 @@ if [[ "$(tty)" == "/dev/tty1" ]]; then
   case "$WM" in
     Hyprland)
       command -v start-hyprland &>/dev/null \
-        && exec start-hyprland
+        && dbus-run-session start-hyprland
       ;;
     sway) 
       command -v sway &>/dev/null \
-        && exec sway
+        && dbus-run-session sway
       ;;
   esac
 fi
