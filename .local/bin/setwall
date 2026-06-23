@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # A wallpaper selector script for setting the wallpaper using swaybg
 # swayimg is used for picker and wallust to generate colorscheme
@@ -94,7 +94,8 @@ main() {
   notify-send "Wallpaper Selector" "Press 'Shift+Return' to select"
 
   # Launch swayimg to pick wallpaper
-  wallpaper="$(swayimg -g "$wallpapers_path" --config ~/.config/swayimg/pick.lua)"
+  wallpaper="$(swayimg -g "$wallpapers_path" --config ~/.config/swayimg/pick.lua)" \
+    || notify_error "Unexpected Error"
 
   if [[ -f "$wallpaper" ]]; then
     set_wallpaper "$wallpaper"
